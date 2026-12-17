@@ -1121,6 +1121,49 @@ describe("guest frontend", () => {
     expect(document.body.textContent).not.toContain("My latest details, ready for your phone.");
   });
 
+  it("explains contact card benefits in both languages without extra requests", async () => {
+    const fetchMock = installActiveGuestLink();
+    await renderGuestPage(guestToken);
+
+    const benefits = document.querySelector<HTMLElement>(".guest-benefits");
+    expect(benefits?.textContent).toContain("More than just a name");
+    expect(benefits?.textContent).toContain("compatible voice assistant");
+    expect(benefits?.textContent).toContain("depending on your apps and settings");
+    expect(benefits?.textContent).toContain("Know who's calling");
+    expect(benefits?.textContent).toContain("Call, message, or email");
+    expect(benefits?.querySelectorAll('[aria-hidden="true"]')).toHaveLength(4);
+    expect(document.querySelector(".guest-owner-card")?.nextElementSibling).toBe(benefits);
+    expect(benefits?.nextElementSibling).toBe(document.querySelector(".guest-download-panel"));
+    expect(button("Download my card & share your details")).not.toBeNull();
+    expect(button("Download card only")).not.toBeNull();
+
+    const details = benefits?.querySelector<HTMLDetailsElement>("details");
+    const summary = details?.querySelector<HTMLElement>("summary");
+    if (!details || !summary) throw new Error("Missing benefits disclosure.");
+    expect(details.open).toBe(false);
+    await act(async () => summary.click());
+    expect(details.open).toBe(true);
+
+    const languageToggle = document.querySelector<HTMLButtonElement>("#contactswap-language-toggle");
+    if (!languageToggle) throw new Error("Missing language selector.");
+    await click(languageToggle);
+    const dutchOption = document.querySelector<HTMLButtonElement>(
+      '#contactswap-language-menu [data-language="nl"]'
+    );
+    if (!dutchOption) throw new Error("Missing Dutch language option.");
+    await click(dutchOption);
+
+    expect(benefits?.textContent).toContain("Meer dan alleen een naam");
+    expect(benefits?.textContent).toContain("Siri of Google");
+    expect(benefits?.textContent).toContain("Dit hangt af van je apps en instellingen");
+    expect(benefits?.textContent).toContain("Zie wie er belt");
+    expect(benefits?.textContent).toContain("Snel contact opnemen");
+    expect(details.open).toBe(true);
+    await act(async () => summary.click());
+    expect(details.open).toBe(false);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it("shows guest form examples in the selected language without losing entered values", async () => {
     const fetchMock = installActiveGuestLink();
     vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
@@ -1251,6 +1294,7 @@ describe("guest frontend", () => {
     expect(formPanel).not.toBeNull();
     expect(document.querySelector(".guest-owner-card")).toBeNull();
     expect(document.querySelector(".guest-download-panel")).toBeNull();
+    expect(document.querySelector(".guest-benefits")).toBeNull();
     expect(document.querySelector("#guest-form-heading")?.textContent).toBe(
       "Share your details and get Quinten's contact card"
     );
@@ -1261,6 +1305,7 @@ describe("guest frontend", () => {
     await click(button("Close"));
     expect(document.querySelector(".guest-owner-card")).not.toBeNull();
     expect(document.querySelector(".guest-download-panel")).not.toBeNull();
+    expect(document.querySelector(".guest-benefits")).not.toBeNull();
   });
 
   it("downloads and consumes the link only when the secondary action is selected", async () => {
@@ -1278,6 +1323,7 @@ describe("guest frontend", () => {
     expect(fetchMock.mock.calls.some(([url]) => url === vcardUrl)).toBe(true);
     expect(document.querySelector("#guest-details-form")).toBeNull();
     expect(document.querySelector("#guest-downloaded-heading")?.textContent).toBe("Card downloaded");
+    expect(document.querySelector(".guest-benefits")).toBeNull();
   });
 
   it("lets guests open the form from the download prompt without downloading", async () => {
@@ -1318,6 +1364,7 @@ describe("guest frontend", () => {
 
     expect(document.body.textContent).toContain("Your details have been shared.");
     expect(document.querySelector("#guest-details-form")).toBeNull();
+    expect(document.querySelector(".guest-benefits")).toBeNull();
     expect(fetchMock.mock.calls.some(([url]) => String(url).includes("/submissions"))).toBe(false);
     await click(button("Download the card"));
 

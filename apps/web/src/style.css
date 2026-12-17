@@ -492,7 +492,7 @@ a:focus-visible {
 }
 
 .guest-header {
-  margin: 0 0 24px;
+  margin: 0 0 12px;
 }
 
 .guest-header .eyebrow {
@@ -570,11 +570,73 @@ a:focus-visible {
 }
 
 .guest-download-panel {
-  border-radius: 20px;
+  padding: 18px 4px 0;
+  border-top: 1px solid var(--line);
 }
 
 .guest-download-panel .section-description {
   max-width: 52ch;
+}
+
+.guest-benefits {
+  padding: 8px 4px 12px;
+}
+
+.guest-benefits-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guest-benefits-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.guest-benefit-icon {
+  display: grid;
+  flex: 0 0 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e4effd;
+  font-size: 1.1rem;
+}
+
+.guest-benefits-details summary {
+  width: fit-content;
+  padding: 12px 0;
+  color: var(--accent-dark);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.guest-benefits-details summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.guest-benefits-details dl {
+  margin: 0;
+}
+
+.guest-benefits-details dt {
+  font-weight: 700;
+}
+
+.guest-benefits-details dd {
+  margin: 4px 0 12px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
 .guest-panel {
@@ -589,7 +651,7 @@ a:focus-visible {
 .guest-actions {
   display: grid;
   gap: 10px;
-  margin-top: 22px;
+  margin-top: 16px;
 }
 
 .guest-actions button,
@@ -1335,6 +1397,16 @@ input[type="file"]::file-selector-button {
 
   .guest-header h1 {
     font-size: clamp(1.9rem, 10vw, 2.6rem);
+  }
+
+  .guest-panel.guest-owner-card {
+    grid-template-columns: 96px minmax(0, 1fr);
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .guest-owner-avatar {
+    width: 96px;
   }
 
   .page-header {

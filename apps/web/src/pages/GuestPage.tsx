@@ -463,6 +463,41 @@ export default function GuestPage() {
               <h2 id="guest-owner-name" className="guest-owner-name">{ownerName}</h2>
             </div>
           </section>
+
+          <section className="guest-benefits" aria-labelledby="guest-benefits-heading">
+            <h2 id="guest-benefits-heading">{t("guestBenefitsHeading")}</h2>
+            <ul className="guest-benefits-list">
+              <li>
+                <span className="guest-benefit-icon" aria-hidden="true">📍</span>
+                <span>{t("guestBenefitDirectionsHeading")}</span>
+              </li>
+              <li>
+                <span className="guest-benefit-icon" aria-hidden="true">🎂</span>
+                <span>{t("guestBenefitBirthdayHeading")}</span>
+              </li>
+              <li>
+                <span className="guest-benefit-icon" aria-hidden="true">📞</span>
+                <span>{t("guestBenefitCallerHeading")}</span>
+              </li>
+              <li>
+                <span className="guest-benefit-icon" aria-hidden="true">💬</span>
+                <span>{t("guestBenefitContactHeading")}</span>
+              </li>
+            </ul>
+            <details className="guest-benefits-details">
+              <summary>{t("guestBenefitsMore")}</summary>
+              <dl>
+                <dt>{t("guestBenefitDirectionsHeading")}</dt>
+                <dd>{t("guestBenefitDirectionsDescription")}</dd>
+                <dt>{t("guestBenefitBirthdayHeading")}</dt>
+                <dd>{t("guestBenefitBirthdayDescription")}</dd>
+                <dt>{t("guestBenefitCallerHeading")}</dt>
+                <dd>{t("guestBenefitCallerDescription")}</dd>
+                <dt>{t("guestBenefitContactHeading")}</dt>
+                <dd>{t("guestBenefitContactDescription")}</dd>
+              </dl>
+            </details>
+          </section>
         </>
       )}
 
@@ -720,7 +755,7 @@ export default function GuestPage() {
       )}
 
       {!guestFormOpen && (
-        <section className="panel guest-panel guest-download-panel" aria-labelledby="guest-actions-heading">
+        <section className="guest-download-panel" aria-labelledby="guest-actions-heading">
           <h2 id="guest-actions-heading">{t("takeDetailsWithYou")}</h2>
           <p className="section-description">
             {t("guestDownloadDescription")}
